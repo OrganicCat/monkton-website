@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Town of Monkton, Vermont — Chartered 1762</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:        #f4ead5;   /* warm cream, slightly weathered */
+    --paper-2:      #ede0bf;   /* shadowed cream for cards */
+    --ink:          #1a1a17;   /* deep near-black, not pure */
+    --ink-soft:     #3d3a33;
+    --ink-mute:     #6e6a5f;
+    --forest:       #2f4a36;   /* evergreen */
+    --forest-deep:  #1d3224;
+    --barn:         #a33a2a;   /* faded barn red */
+    --gold:         #b88a2d;   /* maple / hay */
+    --sky:          #6b8c9e;   /* Vermont-sky muted */
+    --rule:         #1a1a17;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 17px;
+    /* subtle paper grain */
+    background-image:
+      radial-gradient(rgba(26,26,23,0.035) 1px, transparent 1px),
+      radial-gradient(rgba(26,26,23,0.025) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+  }
+
+  .serif {
+    font-family: 'Fraunces', 'Times New Roman', serif;
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+  }
+
+  /* ============ ALERT STRIP ============ */
+  .alert {
+    background: var(--barn);
+    color: var(--paper);
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    border-bottom: 2px solid var(--ink);
+  }
+  .alert-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .alert-badge {
+    background: var(--paper);
+    color: var(--barn);
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    flex-shrink: 0;
+  }
+  .alert a { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+  .alert-inner p { flex: 1; }
+  .alert-close {
+    background: none; border: 1px solid rgba(244,234,213,0.4); color: var(--paper);
+    width: 24px; height: 24px; cursor: pointer; font-size: 14px; line-height: 1;
+  }
+
+  /* ============ MASTHEAD ============ */
+  .mast {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 32px 20px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 32px;
+    align-items: center;
+    border-bottom: 1px solid var(--ink);
+  }
+  .mast-eyebrow {
+    font-family: 'Fraunces', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .mast-title {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "SOFT" 30, "WONK" 1, "opsz" 144;
+    font-weight: 500;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-top: 2px;
+  }
+  .mast-title em {
+    font-style: italic;
+    font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 144;
+    color: var(--forest);
+  }
+  .mast-seal {
+    width: 68px; height: 68px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-align: center;
+    line-height: 1.1;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .mast-seal::before {
+    content: '';
+    position: absolute; inset: 4px;
+    border: 1px dashed var(--ink-mute);
+    border-radius: 50%;
+  }
+  .mast-seal span { position: relative; font-weight: 600; }
+  .mast-meta {
+    text-align: right;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+  .mast-meta strong { font-family: 'Fraunces', serif; font-weight: 600; font-size: 15px; }
+
+  /* ============ NAV ============ */
+  nav.primary {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+    border-bottom: 1px solid var(--ink);
+    position: relative;
+  }
+  nav.primary ul {
+    list-style: none;
+    display: flex;
+    gap: 0;
+  }
+  nav.primary li {
+    flex: 1;
+    border-right: 1px solid rgba(26,26,23,0.2);
+  }
+  nav.primary li:last-child { border-right: none; }
+  nav.primary a {
+    display: block;
+    padding: 14px 16px;
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    text-align: center;
+    letter-spacing: 0.01em;
+    transition: background 0.15s;
+  }
+  nav.primary a:hover { background: var(--paper-2); }
+  nav.primary a.active { background: var(--forest); color: var(--paper); }
+
+  /* ============ HERO ============ */
+  .hero {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 48px 32px 56px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: end;
+  }
+  .hero-kicker {
+    font-family: 'Fraunces', serif;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--barn);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-kicker::before {
+    content: '';
+    width: 40px; height: 2px; background: var(--barn);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+    font-weight: 400;
+    font-size: clamp(48px, 7vw, 92px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--forest);
+  }
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 19px;
+    max-width: 520px;
+    color: var(--ink-soft);
+  }
+  .hero-illus {
+    position: relative;
+    height: 260px;
+  }
+  .hero-illus svg { width: 100%; height: 100%; }
+
+  /* ============ QUICK TASKS ============ */
+  section.tasks {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px 72px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 28px;
+  }
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "SOFT" 50, "opsz" 144;
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+  }
+  .section-head .section-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--ink-mute);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+
+  .task-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+  }
+  .task {
+    background: var(--paper);
+    padding: 28px 24px 32px;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 200px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .task:hover { background: var(--paper-2); }
+  .task-icon {
+    width: 42px; height: 42px;
+    color: var(--forest);
+  }
+  .task-icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.5; }
+  .task h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .task p {
+    font-size: 14px;
+    color: var(--ink-mute);
+    flex-grow: 1;
+  }
+  .task-arrow {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--forest);
+    font-style: italic;
+  }
+  .task-arrow::after { content: ' →'; font-style: normal; }
+
+  /* ============ TWO COLUMN: NEWS + MEETINGS ============ */
+  .two-col {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 56px;
+  }
+
+  /* News list */
+  .news-item {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(26,26,23,0.15);
+    text-decoration: none;
+    color: var(--ink);
+    transition: padding 0.2s;
+  }
+  .news-item:hover { padding-left: 8px; }
+  .news-item:last-child { border-bottom: none; }
+  .news-date {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--ink-mute);
+    font-size: 14px;
+    padding-top: 3px;
+    border-right: 1px solid rgba(26,26,23,0.2);
+    padding-right: 16px;
+  }
+  .news-date strong {
+    display: block;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 20px;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .news-body h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 1.25;
+    margin-bottom: 6px;
+    letter-spacing: -0.005em;
+  }
+  .news-body .tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    margin-right: 8px;
+    vertical-align: 2px;
+  }
+  .tag.road     { background: var(--barn);   color: var(--paper); }
+  .tag.meeting  { background: var(--forest); color: var(--paper); }
+  .tag.event    { background: var(--gold);   color: var(--ink); }
+  .tag.schools  { background: var(--sky);    color: var(--paper); }
+  .news-body p { font-size: 14px; color: var(--ink-mute); }
+
+  /* Meetings sidebar */
+  .meetings {
+    background: var(--forest);
+    color: var(--paper);
+    padding: 32px 28px;
+    position: relative;
+  }
+  .meetings::before {
+    content: '';
+    position: absolute;
+    top: -8px; left: -8px; right: 8px; bottom: 8px;
+    border: 1px solid var(--ink);
+    z-index: -1;
+  }
+  .meetings-head {
+    font-family: 'Fraunces', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+  .meetings h2 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 144;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  .meetings h2 em { font-style: italic; }
+  .meeting {
+    padding: 18px 0;
+    border-top: 1px solid rgba(244,234,213,0.2);
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+  }
+  .meeting:last-of-type { border-bottom: 1px solid rgba(244,234,213,0.2); }
+  .meeting-date {
+    text-align: center;
+    line-height: 1;
+  }
+  .meeting-date .mo {
+    font-family: 'Fraunces', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .meeting-date .day {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 400;
+    margin-top: 4px;
+    letter-spacing: -0.03em;
+  }
+  .meeting-body h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .meeting-body .time {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-bottom: 6px;
+  }
+  .meeting-body .loc {
+    font-size: 12px;
+    font-style: italic;
+    opacity: 0.7;
+  }
+  .meetings-link {
+    display: inline-block;
+    margin-top: 24px;
+    color: var(--paper);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--paper);
+    padding-bottom: 2px;
+  }
+
+  /* ============ PILLARS (Town Hall / Library / School) ============ */
+  .pillars {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 0;
+  }
+  .pillars-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .pillars-kicker {
+    font-family: 'Fraunces', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .pillars-kicker::before {
+    content: ''; width: 40px; height: 1.5px; background: var(--gold);
+  }
+  .pillars-head {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 144;
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    max-width: 900px;
+  }
+  .pillars-head em { font-style: italic; color: var(--gold); }
+  .pillars-sub {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(244,234,213,0.7);
+    margin-bottom: 48px;
+    max-width: 620px;
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 32px;
+  }
+  .pillar {
+    background: var(--forest-deep);
+    padding: 36px 36px 32px;
+    text-decoration: none;
+    color: var(--paper);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: 1px solid rgba(244,234,213,0.15);
+    transition: background 0.2s, border-color 0.2s;
+    min-height: 360px;
+  }
+  .pillar:hover {
+    background: #1a2c20;
+    border-color: var(--gold);
+  }
+  .pillar-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .pillar h3 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 144;
+    font-weight: 500;
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-bottom: 14px;
+  }
+  .pillar p {
+    font-size: 14px;
+    color: rgba(244,234,213,0.8);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .pillar-stats {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(244,234,213,0.2);
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .pillar-stat .stat-label {
+    font-family: 'Fraunces', serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(244,234,213,0.55);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .pillar-stat .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  /* The big featured pillar (Town Hall & Library share a building) */
+  .pillar.featured {
+    grid-row: span 2;
+    background: linear-gradient(180deg, var(--forest) 0%, var(--forest-deep) 100%);
+    padding: 40px 40px 36px;
+  }
+  .pillar.featured h3 {
+    font-size: 44px;
+  }
+  .pillar.featured p {
+    font-size: 16px;
+  }
+  .pillar.featured .pillar-illus {
+    margin: 8px 0 24px;
+    opacity: 0.9;
+  }
+  .pillar.featured .pillar-illus svg { width: 100%; height: 140px; }
+
+  /* Legacy .community-strip kept in case — unused */
+  .community-strip {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 0;
+  }
+  .community-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .community-head {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 144;
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    max-width: 900px;
+  }
+  .community-head em { font-style: italic; color: var(--gold); }
+  .community-sub {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(244,234,213,0.7);
+    margin-bottom: 48px;
+  }
+  .community-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  .community-card {
+    text-decoration: none;
+    color: var(--paper);
+    border-top: 1px solid rgba(244,234,213,0.3);
+    padding-top: 18px;
+    transition: border-color 0.2s;
+  }
+  .community-card:hover { border-top-color: var(--gold); }
+  .community-card .num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: rgba(244,234,213,0.5);
+    letter-spacing: 0.1em;
+  }
+  .community-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin: 8px 0 10px;
+    line-height: 1.15;
+  }
+  .community-card p {
+    font-size: 13px;
+    color: rgba(244,234,213,0.65);
+    line-height: 1.5;
+  }
+
+  /* ============ FOOTER ============ */
+  footer.foot {
+    background: var(--paper-2);
+    border-top: 2px solid var(--ink);
+    padding: 64px 0 32px;
+  }
+  .foot-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+  .foot h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 14px;
+  }
+  .foot-brand .foot-name {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .foot-brand p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+  .foot ul { list-style: none; }
+  .foot ul li { margin-bottom: 8px; font-size: 14px; }
+  .foot ul a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+  .foot ul a:hover { border-bottom-color: var(--ink); }
+
+  .foot-bottom {
+    max-width: 1240px;
+    margin: 48px auto 0;
+    padding: 20px 32px 0;
+    border-top: 1px solid rgba(26,26,23,0.2);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-mute);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .mast { grid-template-columns: 1fr; text-align: center; gap: 14px; }
+    .mast-meta { text-align: center; }
+    nav.primary ul { flex-wrap: wrap; }
+    nav.primary li { flex: 1 1 50%; border-bottom: 1px solid rgba(26,26,23,0.2); }
+    .hero { grid-template-columns: 1fr; padding-bottom: 32px; }
+    .hero-illus { display: none; }
+    .task-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .community-grid { grid-template-columns: repeat(2, 1fr); }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .pillar.featured { grid-row: auto; }
+    .foot-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .task-grid { grid-template-columns: 1fr; }
+    .community-grid { grid-template-columns: 1fr; }
+    .foot-inner { grid-template-columns: 1fr; }
+    .alert-inner { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Alert Strip: addresses the "road closures buried in news" problem -->
+<div class="alert" role="alert">
+  <div class="alert-inner">
+    <span class="alert-badge">Notice</span>
+    <p><strong>Road closures April 22 &amp; 23</strong> — Hollow Road and States Prison Hollow Road closed for culvert replacement, 7am–4pm. <a href="#">Details &amp; detour map &rarr;</a></p>
+    <button class="alert-close" aria-label="Dismiss">×</button>
+  </div>
+</div>
+
+<!-- Masthead -->
+<header class="mast">
+  <div class="mast-seal" aria-hidden="true">
+    <span>EST.<br>1762</span>
+  </div>
+  <div>
+    <div class="mast-eyebrow">Addison County · Vermont</div>
+    <h1 class="mast-title">Town of <em>Monkton</em></h1>
+  </div>
+  <div class="mast-meta">
+    <strong>Town Hall open today</strong><br>
+    Tue · Wed · Thu · 9am–3pm<br>
+    802-453-3800
+  </div>
+</header>
+
+<!-- Primary nav — collapsed from 8 top-level items to 5 task-oriented ones -->
+<nav class="primary">
+  <ul>
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="meetings.html">Meetings &amp; Minutes</a></li>
+    <li><a href="services.html">Services &amp; Offices</a></li>
+    <li><a href="#">Records &amp; Forms</a></li>
+    <li><a href="#">Community &amp; Events</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div>
+    <div class="hero-kicker">On the Ridge · In the Champlain Valley</div>
+    <h1 class="serif">Mountains, deep woods, flowing water, and farms.</h1>
+    <p class="hero-sub">Two thousand of us live here — in Monkton Boro, Monkton Ridge, East Monkton, and Barnumtown — between Cedar Lake and the foothills of the Greens. We grew the iron for Macdonough's cannonballs, and we still grow a lot of our own dinner.</p>
+  </div>
+  <div class="hero-illus" aria-hidden="true">
+    <!-- Rolling hills + barn illustration -->
+    <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+      <!-- sky -->
+      <rect width="400" height="260" fill="transparent"/>
+      <!-- far mountains -->
+      <path d="M0,140 Q60,90 120,120 T240,100 T400,130 L400,260 L0,260 Z" fill="#6b8c9e" opacity="0.35"/>
+      <!-- mid hills -->
+      <path d="M0,170 Q80,130 160,160 T320,150 T400,165 L400,260 L0,260 Z" fill="#2f4a36" opacity="0.55"/>
+      <!-- near hills -->
+      <path d="M0,200 Q100,180 200,195 T400,190 L400,260 L0,260 Z" fill="#1d3224"/>
+      <!-- barn -->
+      <g transform="translate(230,150)">
+        <polygon points="0,20 40,0 80,20 80,50 0,50" fill="#a33a2a" stroke="#1a1a17" stroke-width="1.2"/>
+        <rect x="30" y="30" width="20" height="20" fill="#1a1a17"/>
+        <rect x="10" y="22" width="6" height="6" fill="#f4ead5"/>
+        <rect x="64" y="22" width="6" height="6" fill="#f4ead5"/>
+      </g>
+      <!-- silo -->
+      <g transform="translate(315,140)">
+        <rect x="0" y="0" width="14" height="60" fill="#ede0bf" stroke="#1a1a17" stroke-width="1"/>
+        <ellipse cx="7" cy="0" rx="7" ry="3" fill="#a33a2a" stroke="#1a1a17" stroke-width="1"/>
+      </g>
+      <!-- maple tree -->
+      <g transform="translate(80,140)">
+        <rect x="14" y="40" width="6" height="30" fill="#1a1a17"/>
+        <circle cx="17" cy="30" r="22" fill="#b88a2d" opacity="0.9"/>
+        <circle cx="5" cy="38" r="14" fill="#b88a2d" opacity="0.85"/>
+        <circle cx="30" cy="38" r="14" fill="#b88a2d" opacity="0.85"/>
+      </g>
+      <!-- sun -->
+      <circle cx="60" cy="50" r="18" fill="#b88a2d" opacity="0.5"/>
+      <circle cx="60" cy="50" r="11" fill="#b88a2d"/>
+    </svg>
+  </div>
+</section>
+
+<!-- Quick tasks: replaces buried menu navigation -->
+<section class="tasks">
+  <div class="section-head">
+    <h2>I want to…</h2>
+    <span class="section-num">No. 01 · Common Tasks</span>
+  </div>
+  <div class="task-grid">
+    <a href="#" class="task">
+      <span class="task-icon"><svg viewBox="0 0 24 24"><path d="M3 10h18M3 14h18M5 6h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"/></svg></span>
+      <h3>Pay property taxes</h3>
+      <p>Pay online, by mail, or at Town Hall. Due dates and amounts.</p>
+      <span class="task-arrow">Pay or look up</span>
+    </a>
+    <a href="#" class="task">
+      <span class="task-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+      <h3>Report a road issue</h3>
+      <p>Potholes, fallen trees, ditches. Goes straight to the Highway Dept.</p>
+      <span class="task-arrow">Submit report</span>
+    </a>
+    <a href="meetings.html" class="task">
+      <span class="task-icon"><svg viewBox="0 0 24 24"><path d="M3 7h18v14H3zM3 7V5a2 2 0 012-2h14a2 2 0 012 2v2M8 3v4M16 3v4M3 11h18"/></svg></span>
+      <h3>Attend a meeting</h3>
+      <p>Selectboard, DRB, Planning. Agendas, Zoom links, minutes.</p>
+      <span class="task-arrow">See this week's meetings</span>
+    </a>
+    <a href="#" class="task">
+      <span class="task-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M10 13h4M10 17h4"/></svg></span>
+      <h3>Find a form</h3>
+      <p>Zoning permits, dog licenses, marriage licenses, burn permits.</p>
+      <span class="task-arrow">Browse forms</span>
+    </a>
+  </div>
+</section>
+
+<!-- News + Upcoming meetings -->
+<section class="two-col">
+  <div>
+    <div class="section-head">
+      <h2>What's happening</h2>
+      <span class="section-num">No. 02 · News &amp; Notices</span>
+    </div>
+
+    <a href="#" class="news-item">
+      <div class="news-date"><strong>20</strong>Apr</div>
+      <div class="news-body">
+        <h3><span class="tag schools">Schools</span>Community info session on proposed MAUSD closure study</h3>
+        <p>Friday, April 24 at 7pm · Monkton Central School. Open to all Monkton residents.</p>
+      </div>
+    </a>
+
+    <a href="#" class="news-item">
+      <div class="news-date"><strong>16</strong>Apr</div>
+      <div class="news-body">
+        <h3><span class="tag road">Roads</span>Update on Piney Woods Road reconstruction</h3>
+        <p>Phase 2 begins the week of May 5. Expect intermittent single-lane traffic between the church and the intersection.</p>
+      </div>
+    </a>
+
+    <a href="#" class="news-item">
+      <div class="news-date"><strong>14</strong>Apr</div>
+      <div class="news-body">
+        <h3><span class="tag event">Event</span>Green Up Day is coming — Saturday, May 3</h3>
+        <p>Bags available at Town Hall starting April 28. Route assignments posted on the board. Lunch at the fire station afterward.</p>
+      </div>
+    </a>
+
+    <a href="#" class="news-item">
+      <div class="news-date"><strong>14</strong>Apr</div>
+      <div class="news-body">
+        <h3><span class="tag event">Event</span>Boro Cemetery sign installed</h3>
+        <p>A new carved wooden sign, donated by the Historical Society, marks the entrance off Cemetery Road.</p>
+      </div>
+    </a>
+
+    <a href="#" class="news-item">
+      <div class="news-date"><strong>10</strong>Apr</div>
+      <div class="news-body">
+        <h3><span class="tag meeting">Meeting</span>Selectboard meets April 14 — agenda posted</h3>
+        <p>Discussion of the FY26 paving schedule, Piney Woods update, and a draft Current Use ordinance.</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Upcoming meetings, a genuinely-needed at-a-glance view -->
+  <aside class="meetings">
+    <div class="meetings-head">This Week &amp; Next</div>
+    <h2>Upcoming <em>meetings</em></h2>
+
+    <div class="meeting">
+      <div class="meeting-date">
+        <div class="mo">Apr</div>
+        <div class="day">27</div>
+      </div>
+      <div class="meeting-body">
+        <h4>Development Review Board</h4>
+        <div class="time">Sun · 7:30–9:00 pm</div>
+        <div class="loc">Town Hall · Zoom available</div>
+      </div>
+    </div>
+
+    <div class="meeting">
+      <div class="meeting-date">
+        <div class="mo">Apr</div>
+        <div class="day">28</div>
+      </div>
+      <div class="meeting-body">
+        <h4>Select Board</h4>
+        <div class="time">Mon · 7:00–9:00 pm</div>
+        <div class="loc">Town Hall · Zoom available</div>
+      </div>
+    </div>
+
+    <div class="meeting">
+      <div class="meeting-date">
+        <div class="mo">May</div>
+        <div class="day">06</div>
+      </div>
+      <div class="meeting-body">
+        <h4>Planning Commission</h4>
+        <div class="time">Tue · 7:00–8:30 pm</div>
+        <div class="loc">Town Hall</div>
+      </div>
+    </div>
+
+    <div class="meeting">
+      <div class="meeting-date">
+        <div class="mo">May</div>
+        <div class="day">12</div>
+      </div>
+      <div class="meeting-body">
+        <h4>Conservation Commission</h4>
+        <div class="time">Mon · 6:30 pm</div>
+        <div class="loc">Town Hall</div>
+      </div>
+    </div>
+
+    <a href="meetings.html" class="meetings-link">View full calendar &amp; minutes</a>
+  </aside>
+</section>
+
+<!-- Three Pillars: the places that hold the town together -->
+<section class="pillars">
+  <div class="pillars-inner">
+    <div class="pillars-kicker">Three Places That Hold the Town Together</div>
+    <h2 class="pillars-head">Where Monkton <em>gathers.</em></h2>
+    <p class="pillars-sub">A town this size doesn't have a lot of buildings — but the ones it has do real work. Here's where most of it happens.</p>
+
+    <div class="pillars-grid">
+
+      <!-- Featured: Town Hall + Library share a building -->
+      <a href="#" class="pillar featured">
+        <div class="pillar-label">One building · Two town treasures</div>
+        <h3>The Town Hall &amp; Russell Memorial Library</h3>
+
+        <!-- Simple illustration of the building -->
+        <div class="pillar-illus" aria-hidden="true">
+          <svg viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg">
+            <!-- ground line -->
+            <line x1="0" y1="128" x2="500" y2="128" stroke="#b88a2d" stroke-width="1" opacity="0.4"/>
+            <!-- main building body -->
+            <rect x="120" y="50" width="260" height="78" fill="#1d3224" stroke="#b88a2d" stroke-width="1.2"/>
+            <!-- roof -->
+            <polygon points="110,50 250,14 390,50" fill="none" stroke="#b88a2d" stroke-width="1.2"/>
+            <!-- steeple -->
+            <polygon points="240,14 250,-4 260,14" fill="#b88a2d" opacity="0.85"/>
+            <rect x="244" y="14" width="12" height="18" fill="none" stroke="#b88a2d" stroke-width="1"/>
+            <!-- door -->
+            <rect x="238" y="88" width="24" height="40" fill="#b88a2d" opacity="0.9"/>
+            <!-- windows row -->
+            <rect x="148" y="72" width="22" height="30" fill="none" stroke="#b88a2d" stroke-width="1" opacity="0.7"/>
+            <rect x="186" y="72" width="22" height="30" fill="none" stroke="#b88a2d" stroke-width="1" opacity="0.7"/>
+            <rect x="292" y="72" width="22" height="30" fill="none" stroke="#b88a2d" stroke-width="1" opacity="0.7"/>
+            <rect x="330" y="72" width="22" height="30" fill="none" stroke="#b88a2d" stroke-width="1" opacity="0.7"/>
+            <!-- tree left -->
+            <circle cx="80" cy="108" r="22" fill="#b88a2d" opacity="0.5"/>
+            <rect x="78" y="110" width="4" height="18" fill="#b88a2d" opacity="0.8"/>
+            <!-- tree right -->
+            <circle cx="420" cy="108" r="22" fill="#b88a2d" opacity="0.5"/>
+            <rect x="418" y="110" width="4" height="18" fill="#b88a2d" opacity="0.8"/>
+          </svg>
+        </div>
+
+        <p>On Monkton Ridge since the 1800s, the Town Hall holds Selectboard meetings, Town Meeting each March, yoga on Saturday mornings, the Horse Council, and community potlucks. Upstairs lives the Russell Memorial Library — books, WiFi, a seed library, Saturday story time, and the Strawberry Festival every June to keep it running.</p>
+
+        <div class="pillar-stats">
+          <div class="pillar-stat">
+            <span class="stat-label">Built</span>
+            <span class="stat-value">c. 1830</span>
+          </div>
+          <div class="pillar-stat">
+            <span class="stat-label">Address</span>
+            <span class="stat-value">280 Monkton Ridge</span>
+          </div>
+          <div class="pillar-stat">
+            <span class="stat-label">To reserve the room</span>
+            <span class="stat-value">802-453-3800</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Monkton Central School -->
+      <a href="#" class="pillar">
+        <div class="pillar-label">K–6 · Where it all starts</div>
+        <h3>Monkton Central School</h3>
+        <p>The elementary school is the beating heart of civic life in Monkton — the fire department was founded in its gym in 1972, and most community-wide conversations still pass through here. Part of the MAUSD district with Mt. Abraham High.</p>
+        <div class="pillar-stats">
+          <div class="pillar-stat">
+            <span class="stat-label">Grades</span>
+            <span class="stat-value">K–6</span>
+          </div>
+          <div class="pillar-stat">
+            <span class="stat-label">District</span>
+            <span class="stat-value">MAUSD</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Everything else -->
+      <a href="services.html" class="pillar">
+        <div class="pillar-label">And beyond the three</div>
+        <h3>The rest of the town</h3>
+        <p>The recycling center on Saturdays, the dog park off Davis Road, the fire station's Mud Bog every September, the Volunteer Fire Dept., four cemeteries, and 1,635 acres of conserved land. See all town services &amp; offices.</p>
+        <div class="pillar-stats">
+          <div class="pillar-stat">
+            <span class="stat-label">Residents</span>
+            <span class="stat-value">2,079</span>
+          </div>
+          <div class="pillar-stat">
+            <span class="stat-label">Area</span>
+            <span class="stat-value">36 sq mi</span>
+          </div>
+          <div class="pillar-stat">
+            <span class="stat-label">Conserved</span>
+            <span class="stat-value">1,635 acres</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <div class="foot-name">Town of Monkton</div>
+      <p>280 Monkton Ridge<br>PO Box 12<br>Monkton, VT 05469-0012</p>
+      <p style="margin-top: 12px;"><strong>Tel</strong> 802-453-3800<br><strong>Fax</strong> 802-453-5612</p>
+    </div>
+    <div>
+      <h4>Town Business</h4>
+      <ul>
+        <li><a href="#">Pay taxes</a></li>
+        <li><a href="#">Forms &amp; permits</a></li>
+        <li><a href="#">Town Meeting</a></li>
+        <li><a href="#">Land records</a></li>
+        <li><a href="#">Zoning bylaws</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Boards</h4>
+      <ul>
+        <li><a href="#">Selectboard</a></li>
+        <li><a href="#">Planning Commission</a></li>
+        <li><a href="#">Development Review</a></li>
+        <li><a href="#">Conservation</a></li>
+        <li><a href="#">Energy Committee</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Highway Department</a></li>
+        <li><a href="#">Recycling Center</a></li>
+        <li><a href="#">Russell Memorial Library</a></li>
+        <li><a href="#">Volunteer Fire Dept.</a></li>
+        <li><a href="#">Emergency Management</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>Town of Monkton · Chartered June 24, 1762</span>
+    <span>A town in the Champlain Valley</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelector('.alert-close').addEventListener('click', e => {
+    e.currentTarget.closest('.alert').style.display = 'none';
+  });
+</script>
+</body>
+</html>

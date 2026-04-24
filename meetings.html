@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meetings &amp; Minutes — Town of Monkton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:        #f4ead5;
+    --paper-2:      #ede0bf;
+    --ink:          #1a1a17;
+    --ink-soft:     #3d3a33;
+    --ink-mute:     #6e6a5f;
+    --forest:       #2f4a36;
+    --forest-deep:  #1d3224;
+    --barn:         #a33a2a;
+    --gold:         #b88a2d;
+    --sky:          #6b8c9e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 17px;
+    background-image:
+      radial-gradient(rgba(26,26,23,0.035) 1px, transparent 1px),
+      radial-gradient(rgba(26,26,23,0.025) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+  }
+
+  /* ============ MASTHEAD (same as homepage) ============ */
+  .mast {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 32px 20px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 32px;
+    align-items: center;
+    border-bottom: 1px solid var(--ink);
+  }
+  .mast-eyebrow {
+    font-family: 'Fraunces', serif;
+    font-size: 11px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--ink-mute);
+  }
+  .mast-title {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "SOFT" 30, "WONK" 1, "opsz" 144;
+    font-weight: 500;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1; letter-spacing: -0.02em;
+    margin-top: 2px;
+  }
+  .mast-title a { color: var(--ink); text-decoration: none; }
+  .mast-title em { font-style: italic; color: var(--forest); font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 144; }
+  .mast-seal {
+    width: 68px; height: 68px;
+    border: 1.5px solid var(--ink); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-size: 10px;
+    letter-spacing: 0.15em; text-align: center; line-height: 1.1;
+    position: relative; flex-shrink: 0;
+  }
+  .mast-seal::before {
+    content: ''; position: absolute; inset: 4px;
+    border: 1px dashed var(--ink-mute); border-radius: 50%;
+  }
+  .mast-seal span { position: relative; font-weight: 600; }
+  .mast-meta {
+    text-align: right; font-size: 13px;
+    color: var(--ink-soft); line-height: 1.4;
+  }
+  .mast-meta strong { font-family: 'Fraunces', serif; font-weight: 600; font-size: 15px; }
+
+  /* nav */
+  nav.primary { max-width: 1240px; margin: 0 auto; padding: 0 32px; border-bottom: 1px solid var(--ink); }
+  nav.primary ul { list-style: none; display: flex; }
+  nav.primary li { flex: 1; border-right: 1px solid rgba(26,26,23,0.2); }
+  nav.primary li:last-child { border-right: none; }
+  nav.primary a {
+    display: block; padding: 14px 16px;
+    font-family: 'Fraunces', serif; font-size: 15px; font-weight: 500;
+    color: var(--ink); text-decoration: none; text-align: center;
+    transition: background 0.15s;
+  }
+  nav.primary a:hover { background: var(--paper-2); }
+  nav.primary a.active { background: var(--forest); color: var(--paper); }
+
+  /* ============ PAGE HEADER ============ */
+  .page-head {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 56px 32px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: end;
+    border-bottom: 2px solid var(--ink);
+  }
+  .breadcrumb {
+    font-family: 'Fraunces', serif;
+    font-style: italic; font-size: 13px;
+    color: var(--ink-mute); margin-bottom: 12px;
+  }
+  .breadcrumb a { color: var(--ink-mute); }
+  .page-head h1 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+    font-weight: 400;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .page-head h1 em { font-style: italic; color: var(--forest); }
+  .page-head-aside {
+    font-size: 14px; color: var(--ink-soft);
+    max-width: 280px; text-align: right;
+  }
+  .page-head-aside strong {
+    display: block; font-family: 'Fraunces', serif;
+    font-size: 15px; color: var(--ink); margin-bottom: 4px;
+  }
+
+  /* ============ FILTERS ============ */
+  .filters {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 32px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(26,26,23,0.15);
+    align-items: center;
+  }
+  .filter-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-mute);
+    margin-right: 8px;
+  }
+  .chip {
+    background: transparent;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 6px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover { background: var(--paper-2); }
+  .chip.on { background: var(--ink); color: var(--paper); }
+
+  /* ============ MEETINGS LIST ============ */
+  .meetings-list {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 32px 64px;
+  }
+  .month-head {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "SOFT" 80, "opsz" 144;
+    font-weight: 400;
+    font-size: 36px;
+    letter-spacing: -0.02em;
+    margin: 32px 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ink);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .month-head:first-child { margin-top: 0; }
+  .month-head em { font-style: italic; }
+  .month-head .count {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-mute);
+  }
+
+  .m-row {
+    display: grid;
+    grid-template-columns: 80px 170px 1fr auto;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(26,26,23,0.15);
+    align-items: center;
+  }
+  .m-date {
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    line-height: 1;
+    border-right: 1px solid rgba(26,26,23,0.2);
+    padding-right: 16px;
+  }
+  .m-date .dow {
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--ink-mute);
+  }
+  .m-date .d {
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    margin-top: 2px;
+    font-variation-settings: "SOFT" 60, "opsz" 144;
+  }
+  .m-date .time {
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-top: 4px;
+    font-style: italic;
+  }
+  .m-body {
+    font-size: 13px;
+  }
+  .m-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .m-badge.selectboard { background: var(--forest); color: var(--paper); }
+  .m-badge.drb         { background: var(--barn); color: var(--paper); }
+  .m-badge.planning    { background: var(--gold); color: var(--ink); }
+  .m-badge.conservation{ background: var(--sky); color: var(--paper); }
+  .m-badge.anac        { background: var(--ink); color: var(--paper); }
+  .m-badge.energy      { background: #5b7c6b; color: var(--paper); }
+  .m-badge.recreation  { background: #8a5a2a; color: var(--paper); }
+  .m-badge.townforest  { background: #3d5b2f; color: var(--paper); }
+  .m-body h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    margin-bottom: 4px;
+  }
+  .m-status {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .m-details {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .m-details .where { font-family: 'Fraunces', serif; font-style: italic; }
+  .m-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+  }
+  .m-link {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    color: var(--forest);
+    text-decoration: none;
+    border-bottom: 1px solid var(--forest);
+    padding-bottom: 1px;
+    white-space: nowrap;
+  }
+  .m-link:hover { color: var(--barn); border-bottom-color: var(--barn); }
+  .m-link.disabled {
+    color: var(--ink-mute);
+    border-bottom: 1px dotted var(--ink-mute);
+    font-style: italic;
+  }
+
+  .past .m-date .d { color: var(--ink-mute); }
+  .past .m-body h3 { color: var(--ink-soft); }
+
+  /* ============ SIDEBAR CARD: HOW MEETINGS WORK ============ */
+  .helper-strip {
+    background: var(--forest);
+    color: var(--paper);
+    margin: 40px 0;
+  }
+  .helper-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 48px 32px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+  }
+  .helper-inner h2 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 144;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  .helper-inner h2 em { font-style: italic; color: var(--gold); }
+  .helper-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 40px;
+  }
+  .helper-grid h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .helper-grid p {
+    font-size: 14px;
+    color: rgba(244,234,213,0.85);
+    line-height: 1.55;
+  }
+  .helper-grid a { color: var(--paper); border-bottom: 1px solid rgba(244,234,213,0.5); text-decoration: none; }
+
+  /* ============ FOOTER ============ */
+  footer.foot {
+    background: var(--paper-2);
+    border-top: 2px solid var(--ink);
+    padding: 48px 32px 24px;
+    margin-top: 40px;
+  }
+  .foot-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+  }
+  .foot-inner strong {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .mast { grid-template-columns: 1fr; text-align: center; gap: 14px; }
+    .mast-meta { text-align: center; }
+    nav.primary ul { flex-wrap: wrap; }
+    nav.primary li { flex: 1 1 50%; border-bottom: 1px solid rgba(26,26,23,0.2); }
+    .page-head { grid-template-columns: 1fr; }
+    .page-head-aside { text-align: left; }
+    .m-row { grid-template-columns: 80px 1fr; gap: 16px; }
+    .m-details, .m-actions { grid-column: 2; align-items: flex-start; }
+    .m-actions { flex-direction: row; gap: 16px; }
+    .helper-inner { grid-template-columns: 1fr; gap: 32px; }
+    .helper-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Masthead -->
+<header class="mast">
+  <div class="mast-seal" aria-hidden="true">
+    <span>EST.<br>1762</span>
+  </div>
+  <div>
+    <div class="mast-eyebrow">Addison County · Vermont</div>
+    <h1 class="mast-title"><a href="index.html">Town of <em>Monkton</em></a></h1>
+  </div>
+  <div class="mast-meta">
+    <strong>Town Hall open today</strong>
+    Tue · Wed · Thu · 9am–3pm<br>
+    802-453-3800
+  </div>
+</header>
+
+<nav class="primary">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="meetings.html" class="active">Meetings &amp; Minutes</a></li>
+    <li><a href="services.html">Services &amp; Offices</a></li>
+    <li><a href="#">Records &amp; Forms</a></li>
+    <li><a href="#">Community &amp; Events</a></li>
+  </ul>
+</nav>
+
+<!-- Page header -->
+<section class="page-head">
+  <div>
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Meetings &amp; Minutes</div>
+    <h1>Every board, <em>one calendar.</em></h1>
+  </div>
+  <div class="page-head-aside">
+    <strong>All Monkton boards in one place.</strong>
+    Agendas post 48 hours ahead. Minutes post within 5 business days. Recordings are kept on Google Drive for 90 days.
+  </div>
+</section>
+
+<!-- Filter chips — replaces the 8 separate board sub-pages -->
+<section class="filters" id="filters">
+  <span class="filter-label">Show:</span>
+  <button class="chip on" data-filter="all">All boards</button>
+  <button class="chip" data-filter="selectboard">Select Board</button>
+  <button class="chip" data-filter="drb">Development Review</button>
+  <button class="chip" data-filter="planning">Planning Commission</button>
+  <button class="chip" data-filter="conservation">Conservation</button>
+  <button class="chip" data-filter="anac">ANAC</button>
+  <button class="chip" data-filter="energy">Energy</button>
+  <button class="chip" data-filter="recreation">Recreation</button>
+  <button class="chip" data-filter="townforest">Town Forest</button>
+</section>
+
+<!-- Helper strip explaining how meetings work -->
+<section class="helper-strip">
+  <div class="helper-inner">
+    <h2>Want to speak at a <em>meeting?</em></h2>
+    <div class="helper-grid">
+      <div>
+        <h4>Step 1 · Check the agenda</h4>
+        <p>Every meeting has an agenda posted 48 hours in advance. Click any meeting below to see it.</p>
+      </div>
+      <div>
+        <h4>Step 2 · Decide in-person or Zoom</h4>
+        <p>Most meetings offer both. Zoom links appear on the agenda the day of the meeting.</p>
+      </div>
+      <div>
+        <h4>Step 3 · Public comment</h4>
+        <p>Every Selectboard meeting opens with public comment. No sign-up needed — just show up or join the call.</p>
+      </div>
+      <div>
+        <h4>Can't make it?</h4>
+        <p>Email the board chair, or <a href="#">watch the recording later</a>. Minutes post within a week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Meetings list -->
+<section class="meetings-list">
+
+  <div class="month-head">
+    <span>April <em>2026</em></span>
+    <span class="count">2 upcoming</span>
+  </div>
+
+  <div class="m-row" data-board="drb">
+    <div class="m-date">
+      <div class="dow">Sun</div>
+      <div class="d">27</div>
+      <div class="time">7:30 pm</div>
+    </div>
+    <div class="m-body">
+      <span class="m-badge drb">Development Review</span>
+      <h3>Development Review Board</h3>
+    </div>
+    <div class="m-details">
+      <span class="where">Monkton Town Hall</span> · Zoom available<br>
+      <span style="color: var(--ink-mute); font-size: 13px;">Agenda includes: site plan review for 48 Hollow Rd; conditional use for 112 States Prison Hollow.</span>
+    </div>
+    <div class="m-actions">
+      <a href="#" class="m-link">Agenda</a>
+      <a href="#" class="m-link">Join Zoom</a>
+    </div>
+  </div>
+
+  <div class="m-row" data-board="selectboard">
+    <div class="m-date">
+      <div class="dow">Mon</div>
+      <div class="d">28</div>
+      <div class="time">7:00 pm</div>
+    </div>
+    <div class="m-body">
+      <span class="m-badge selectboard">Select Board</span>
+      <h3>Select Board Meeting</h3>
+    </div>
+    <div class="m-details">
+      <span class="where">Monkton Town Hall</span> · Zoom available<br>
+      <span style="color: var(--ink-mute); font-size: 13px;">FY26 paving schedule · Piney Woods Rd update · draft Current Use ordinance.</span>
+    </div>
+    <div class="m-actions">
+      <a href="#" class="m-link">Agenda</a>
+      <a href="#" class="m-link">Join Zoom</a>
+    </div>
+  </div>
+
+  <div class="month-head">
+    <span>May <em>2026</em></span>
+    <span class="count">5 scheduled</span>
+  </div>
+
+  <div class="m-row" data-board="planning">
+    <div class="m-date">
+      <div class="dow">Tue</div>
+      <div class="d">06</div>
+      <div class="time">7:00 pm</div>
+    </div>
+    <div class="m-body">
+      <span class="m-badge planning">Planning</span>
+      <h3>Planning Commission</h3>
+    </div>
+    <div class="m-details">
+      <span class="where">Monkton Town Hall</span><br>
+      <span style="color: var(--ink-mute); font-size: 13px;">Working session on the Town Plan update — village district chapter.</span>
+    </div>
+    <div class="m-actions">
+      <a href="#" class="m-link disabled">Agenda posts May 4</a>
+    </div>
+  </div>
+
+  <div class="m-row" data-board="conservation">
+    <div class="m-date">
+      <div class="dow">Mon</div>
+      <div class="d">12</div>
+      <div class="time">6:30 pm</div>
+    </div>
+    <div class="m-body">
+      <span class="m-badge conservation">Conservation</span>
+      <h3>Conservation Commission</h3>
+    </div>
+    <div class="m-details">
+      <span class="where">Monkton Town Hall</span><br>
+      <span style="color: var(--ink-mute); font-size: 13px;">Cedar Lake monitoring results; trail mapping on the Leicester tract.</span>
+    </div>
+    <div class="m-actions">
+      <a href="#" class="m-link disabled">Agenda posts May 10</a>
+    </div>
+  </div>
+
+  <div class="m-row" data-board="selectboard">
+    <div class="m-date">
+      <div class="dow">Mon</div>
+      <div class="d">12</div>
+      <div class="time">7:00 pm</div>
+    </div>
+    <div class="m-body">
+      <span class="m-badge selectboard">Select Board</span>
+      <h3>Select Board Meeting</h3>
+    </div>
+    <div class="m-details">
+      <span class="where">Monkton Town Hall</span> · Zoom available
+    </div>
+    <div class="m-actions">
+      <a href="#" class="m-link disabled">Agenda posts May 10</a>
+    </div>
+  </div>
+
+  <div class="m-row" data-board="anac">
+    <div class="m-date">
+      <div class="dow">Wed</div>
+      <div class="d">14</div>
+      <div class="time">7:00 pm</div>
+    </div>
+    <div class="m-body">
+      <span class="m-badge anac">ANAC</span>
+      <h3>Agricultural &amp; Natural Areas Committee</h3>
+    </div>
+    <div class="m-details">
+      <span class="where">Monkton Town Hall</span>
+    </div>
+    <div class="m-actions">
+      <a href="#" class="m-link disabled">Agenda posts May 12</a>
+    </div>
+  </div>
+
+  <div class="m-row" data-board="energy">
+    <div class="m-date">
+      <div class="dow">Thu</div>
+      <div class="d">15</div>
+      <div class="time">7:00 pm</div>
+    </div>
+    <div class="m-body">
+      <span class="m-badge energy">Energy</span>
+      <h3>Monkton Energy Committee</h3>
+    </div>
+    <div class="m-details">
+      <span class="where">Russell Memorial Library</span><br>
+      <span style="color: var(--ink-mute); font-size: 13px;">Group-net-metering proposal for town buildings.</span>
+    </div>
+    <div class="m-actions">
+      <a href="#" class="m-link disabled">Agenda posts May 13</a>
+    </div>
+  </div>
+
+  <div class="month-head">
+    <span>Recent <em>past meetings</em></span>
+    <span class="count">Minutes &amp; recordings</span>
+  </div>
+
+  <div class="m-row past" data-board="selectboard">
+    <div class="m-date">
+      <div class="dow">Mon</div>
+      <div class="d">14</div>
+      <div class="time">April</div>
+    </div>
+    <div class="m-body">
+      <span class="m-badge selectboard">Select Board</span>
+      <h3>Select Board Meeting</h3>
+    </div>
+    <div class="m-details">
+      <span style="color: var(--ink-mute); font-size: 13px;">Passed motion on Piney Woods culvert funding; reviewed BTSSS contract renewal.</span>
+    </div>
+    <div class="m-actions">
+      <a href="#" class="m-link">Minutes</a>
+      <a href="#" class="m-link">Recording</a>
+    </div>
+  </div>
+
+  <div class="m-row past" data-board="drb">
+    <div class="m-date">
+      <div class="dow">Sun</div>
+      <div class="d">13</div>
+      <div class="time">April</div>
+    </div>
+    <div class="m-body">
+      <span class="m-badge drb">Development Review</span>
+      <h3>Development Review Board</h3>
+    </div>
+    <div class="m-details">
+      <span style="color: var(--ink-mute); font-size: 13px;">Approved variance for 27 Rotax Rd; tabled site plan for 301 Silver St.</span>
+    </div>
+    <div class="m-actions">
+      <a href="#" class="m-link">Minutes</a>
+      <a href="#" class="m-link">Recording</a>
+    </div>
+  </div>
+
+  <div class="m-row past" data-board="planning">
+    <div class="m-date">
+      <div class="dow">Tue</div>
+      <div class="d">01</div>
+      <div class="time">April</div>
+    </div>
+    <div class="m-body">
+      <span class="m-badge planning">Planning</span>
+      <h3>Planning Commission</h3>
+    </div>
+    <div class="m-details">
+      <span style="color: var(--ink-mute); font-size: 13px;">Town Plan update working session — housing chapter.</span>
+    </div>
+    <div class="m-actions">
+      <a href="#" class="m-link">Minutes</a>
+    </div>
+  </div>
+
+</section>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span><strong>Town of Monkton</strong> · Chartered June 24, 1762</span>
+    <span>280 Monkton Ridge · PO Box 12 · 802-453-3800</span>
+  </div>
+</footer>
+
+<script>
+  // Filter chip interaction
+  const chips = document.querySelectorAll('.chip');
+  const rows = document.querySelectorAll('.m-row');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('on'));
+      chip.classList.add('on');
+      const f = chip.dataset.filter;
+      rows.forEach(row => {
+        row.style.display = (f === 'all' || row.dataset.board === f) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
